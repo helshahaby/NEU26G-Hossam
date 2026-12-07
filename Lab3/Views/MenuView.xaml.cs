@@ -1,0 +1,6 @@
+using System.Windows.Controls;
+namespace QuizConfigurator.Views;
+public partial class MenuView : UserControl
+{
+    public MenuView() => InitializeComponent();
+}

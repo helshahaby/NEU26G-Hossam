@@ -1,0 +1,31 @@
+<UserControl x:Class="QuizConfigurator.Views.MenuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Background="#172554" Padding="6">
+        <DockPanel>
+            <TextBlock Text="QUIZ CONFIGURATOR" Foreground="White" FontSize="16" FontWeight="Bold"
+                       VerticalAlignment="Center" Margin="10,0,20,0"/>
+            <Menu Background="Transparent" Foreground="White" VerticalAlignment="Center">
+                <MenuItem Header="_File" Foreground="White">
+                    <MenuItem Header="_New Question Pack..." Command="{Binding NewPackCommand}" InputGestureText="Ctrl+N"/>
+                    <MenuItem Header="_Import Questions (VG)..." Command="{Binding ImportQuestionsCommand}"/>
+                    <Separator/>
+                    <MenuItem Header="E_xit" Command="{Binding ExitCommand}"/>
+                </MenuItem>
+                <MenuItem Header="_Edit" Foreground="White">
+                    <MenuItem Header="Add _Question" Command="{Binding AddQuestionCommand}" InputGestureText="Ctrl+Q"/>
+                    <MenuItem Header="_Remove Question" Command="{Binding RemoveQuestionCommand}" InputGestureText="Delete"/>
+                    <MenuItem Header="Pack _Options..." Command="{Binding PackOptionsCommand}" InputGestureText="Ctrl+O"/>
+                </MenuItem>
+                <MenuItem Header="_View" Foreground="White">
+                    <MenuItem Header="_Configure" Command="{Binding ShowEditCommand}" InputGestureText="Ctrl+E"/>
+                    <MenuItem Header="_Play Quiz" Command="{Binding ShowPlayCommand}" InputGestureText="Ctrl+P"/>
+                </MenuItem>
+            </Menu>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Edit" Command="{Binding ShowEditCommand}"/>
+                <Button Content="Play" Command="{Binding ShowPlayCommand}" Background="#93C5FD"/>
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</UserControl>
