@@ -1,5 +1,14 @@
 ﻿/* Labb 1 - Bookstore database (SQL Server)
    Run the whole script once in SSMS. Table and view names are in English. */
+-- Safe to re-run: this deletes any existing Bookstore database and all its data
+USE master;
+GO
+IF DB_ID(N'Bookstore') IS NOT NULL
+BEGIN
+    ALTER DATABASE Bookstore SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE Bookstore;
+END
+GO
 CREATE DATABASE Bookstore;
 GO
 USE Bookstore;
@@ -19,7 +28,8 @@ CREATE TABLE Authors (
     ID           INT IDENTITY PRIMARY KEY,   -- author
     FirstName      NVARCHAR(50) NOT NULL,
     LastName    NVARCHAR(50) NOT NULL,
-    BirthDate DATE NOT NULL
+    BirthDate DATE NOT NULL,
+    CONSTRAINT UQ_Authors UNIQUE (FirstName, LastName, BirthDate)
 );
 CREATE TABLE Books (
     ISBN13          CHAR(13) NOT NULL PRIMARY KEY,

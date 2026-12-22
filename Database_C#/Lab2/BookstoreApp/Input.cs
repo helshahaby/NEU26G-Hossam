@@ -17,6 +17,29 @@ public static class Input
         }
     }
 
+    // Accepts 13 digits, or 12 digits and adds the check digit automatically
+    public static string Isbn()
+    {
+        while (true)
+        {
+            var s = Text("ISBN-13 (13 digits, or 12 and the last digit is added)", 13);
+            if (s.Length == 12 && s.All(char.IsAsciiDigit)) s += CheckDigit(s);
+            if (s.Length == 13 && s.All(char.IsAsciiDigit)
+                && (s.StartsWith("978") || s.StartsWith("979")) && CheckDigit(s[..12]) == s[12])
+            {
+                Console.WriteLine($"Using ISBN {s}");
+                return s;
+            }
+            Console.WriteLine("Invalid ISBN. It must start with 978 or 979 and have a correct check digit.");
+        }
+    }
+
+    private static char CheckDigit(string first12)
+    {
+        var sum = first12.Select((c, i) => (c - '0') * (i % 2 == 0 ? 1 : 3)).Sum();
+        return (char)('0' + (10 - sum % 10) % 10);
+    }
+
     public static int Number(string label, int min, int max, int? current = null)
     {
         while (true)

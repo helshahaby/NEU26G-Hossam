@@ -7,7 +7,7 @@ public static class CatalogActions
     public static async Task AddBookAsync()
     {
         await using var db = new BookstoreContext();
-        var isbn = Input.Text("ISBN-13 (13 digits)", 13);
+        var isbn = Input.Isbn();
         if (await db.Books.AnyAsync(b => b.Isbn13 == isbn))
         {
             Console.WriteLine("That ISBN already exists.");
@@ -46,8 +46,14 @@ public static class CatalogActions
 
         var authors = await db.Authors.OrderBy(a => a.LastName).ToListAsync();
         var chosen = new List<Author>();
-        while (Input.Pick("Add an author (0 when done)", authors.Except(chosen).ToList()) is { } author)
+        do
+        {
+            var remaining = authors.Except(chosen).ToList();
+            if (remaining.Count == 0) break;
+            var title = chosen.Count > 0 ? "Another author" : isNew ? "Author" : "Author (0 = keep current)";
+            if (Input.Pick(title, remaining) is not { } author) break;
             chosen.Add(author);
+        } while (Input.Text("Add another author? (y/n)", 1, "n").ToLower() == "y");
         if (chosen.Count > 0)
         {
             book.Authors.Clear();
