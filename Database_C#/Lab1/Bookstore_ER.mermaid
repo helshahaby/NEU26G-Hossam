@@ -1,0 +1,13 @@
+﻿erDiagram
+    "Publishers" ||--o{ "Books" : publishes
+    "Categories" ||--o{ "Books" : groups
+    "Books" ||--o{ "BookAuthors" : has
+    "Authors" ||--o{ "BookAuthors" : writes
+    "Stores" ||--o{ "Stock" : stocks
+    "Books" ||--o{ "Stock" : "stocked as"
+    "Stores" ||--o{ "Employees" : employs
+    "Stores" ||--o{ "Orders" : receives
+    "Customers" ||--o{ "Orders" : places
+    "Employees" ||--o{ "Orders" : handles
+    "Orders" ||--o{ "OrderRows" : contains
+    "Books" ||--o{ "OrderRows" : "sold as"
